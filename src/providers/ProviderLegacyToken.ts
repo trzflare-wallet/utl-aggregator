@@ -38,7 +38,7 @@ const LARGEST_MINTS = [
     '7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx', // GMT
     'foodQJAztMzX1DKpLaiounNe2BDMds5RNuPC6jsNrDG', // FOOOOOOD,
     '4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R', // RAY,
-    'So11111111111111111111111111111111111111112', // SOL,
+    'So11111111111111111111111111111111111111112', // TRZ,
     '9LzCMqDgTKYz9Drzqnpgee3SGa89up3a247ypMj2xrqM', // AUDIO
 ]
 
@@ -168,9 +168,9 @@ export class ProviderLegacyToken extends Provider {
                         !mintResponse.result.value.data['parsed'] ||
                         !mintResponse.result.value.data['program'] ||
                         (mintResponse.result.value.data.program !==
-                            'spl-token' &&
+                            'tpl-token' &&
                             mintResponse.result.value.data.program !==
-                                'spl-token-2022') ||
+                                'tpl-token-2022') ||
                         mintResponse.result.value.data.parsed.type !== 'mint'
                     ) {
                         if (!mintResponse.result) {

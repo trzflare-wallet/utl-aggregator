@@ -1,28 +1,28 @@
 {
-  "name": "@solflare-wallet/utl-aggregator",
+  "name": "@trzflare-wallet/utl-aggregator",
   "version": "0.0.17",
   "main": "lib/cjs/index.js",
   "module": "lib/esm/index.js",
-  "author": "Solflare Developers <developers@solflare.com>",
+  "author": "Solflare Developers <developers@trzflare.com>",
   "license": "ISC",
   "files": [
     "lib/"
   ],
   "scripts": {
     "start:esm": "tsc --watch",
-    "start:cjs": "tsc --project tsconfig.cjs.json --watch",
+    "start:cjs": "tsc --trezoa tsconfig.cjs.json --watch",
     "start": "npm-run-all -p start:esm start:cjs",
     "build:esm": "tsc",
-    "build:cjs": "tsc --project tsconfig.cjs.json",
+    "build:cjs": "tsc --trezoa tsconfig.cjs.json",
     "build": "npm run build:esm && npm run build:cjs",
     "deploy": "npm run build && npm publish --access public"
   },
   "peerDependencies": {
-    "@solana/web3.js": "^1.95.0"
+    "@trezoa/web3.js": "^1.95.0"
   },
   "dependencies": {
-    "@metaplex-foundation/umi": "^0.9.2",
-    "@metaplex-foundation/umi-bundle-defaults": "^0.9.2",
+    "@trezoaplex-foundation/umi": "^0.9.2",
+    "@trezoaplex-foundation/umi-bundle-defaults": "^0.9.2",
     "axios": "^0.27.2",
     "axios-retry": "^3.2.5",
     "lodash": "^4.17.21",
@@ -30,7 +30,7 @@
     "ts-node": "^10.9.2"
   },
   "devDependencies": {
-    "@metaplex-foundation/mpl-token-metadata": "^3.2.1",
+    "@trezoaplex-foundation/tpl-token-metadata": "^3.2.1",
     "@types/axios": "^0.14.0",
     "@types/lodash": "^4.14.182",
     "@types/node": "^18.11.18",

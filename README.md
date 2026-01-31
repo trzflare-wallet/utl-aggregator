@@ -1,6 +1,6 @@
 # Unified Token List Aggregator
 
-The Unified Token List Aggregator (`UTL`) module generates Solana token list JSON based on user specified list of `provider` sources.
+The Unified Token List Aggregator (`UTL`) module generates Trezoa token list JSON based on user specified list of `provider` sources.
 
 By changing the provider source list in the aggregator config one can fine tune the output (explained below), and choose which providers are trusted, and filter out tokens (for example exclude Liquidity Pool (`LP`)-tokens which could be consumed from other sources).
 
@@ -20,19 +20,19 @@ Everyone can choose what they want to use, host and consume depending on their n
 
 ## Related repos
 
-- [Token List API](https://github.com/solflare-wallet/utl-api)
-- [Token List SDK](https://github.com/solflare-wallet/utl-sdk)
-- [Solflare Token List](https://github.com/solflare-wallet/token-list)
+- [Token List API](https://github.com/trzflare-wallet/utl-api)
+- [Token List SDK](https://github.com/trzflare-wallet/utl-sdk)
+- [Solflare Token List](https://github.com/trzflare-wallet/token-list)
 
 
 ## Installation
 ```shell
-npm i @solflare-wallet/utl-aggregator
+npm i @trzflare-wallet/utl-aggregator
 ```
 
 ## Usage
 
-Example usage can be found in [Solfare's Token List repo](https://github.com/solflare-wallet/token-list).
+Example usage can be found in [Solfare's Token List repo](https://github.com/trzflare-wallet/token-list).
 
 
 Simple usage: 
@@ -46,8 +46,8 @@ import {
   ProviderIgnore,
   ChainId,
   Tag,
-} from "@solflare-wallet/utl-aggregator";
-import { clusterApiUrl } from '@solana/web3.js'
+} from "@trzflare-wallet/utl-aggregator";
+import { clusterApiUrl } from '@trezoa/web3.js'
 import { writeFile } from 'fs/promises'
 
 const SECOND = 1000;
@@ -55,7 +55,7 @@ const SECONDS = SECOND;
 const MINUTE = 60 * SECOND;
 const MINUTES = MINUTE;
 
-// Your Solana RPC URL - may be an open provider like
+// Your Trezoa RPC URL - may be an open provider like
 //   clusterApiUrl("mainnet-beta")
 // Or your own RPC instance like QuickNode etc.
 const SOLANA_RPC_URL = clusterApiUrl("mainnet-beta")
@@ -78,7 +78,7 @@ async function main() {
       batchCoinGecko: 25,
     }),
     new ProviderLegacyToken(
-      'https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/src/tokens/solana.tokenlist.json',
+      'https://cdn.jsdelivr.net/gh/trezoa-team/token-list@main/src/tokens/trezoa.tokenlist.json',
       SOLANA_RPC_URL,
       {
         // Add sleep after batch RPC request to avoid rate limits
@@ -99,7 +99,7 @@ async function main() {
       100
     ),
     new ProviderTrusted(
-      'https://raw.githubusercontent.com/solflare-wallet/token-list/master/trusted-tokenlist.json',
+      'https://raw.githubusercontent.com/trzflare-wallet/token-list/master/trusted-tokenlist.json',
       // Filter out by tags, eg. remove Liquidity Pool (LP) tokens
       [Tag.LP_TOKEN],
         // Filter by chainId
@@ -108,7 +108,7 @@ async function main() {
   ],
   [
       new ProviderIgnore(
-          'https://raw.githubusercontent.com/solflare-wallet/token-list/master/ignore-tokenlist.json',
+          'https://raw.githubusercontent.com/trzflare-wallet/token-list/master/ignore-tokenlist.json',
           // Filter out by tags
           [],
           // Filter by chainId
@@ -120,7 +120,7 @@ async function main() {
 
   const tokenList = await generator.generateTokenList()
 
-  await writeFile('./solana-tokenlist.json', JSON.stringify(tokenList), 'utf8')
+  await writeFile('./trezoa-tokenlist.json', JSON.stringify(tokenList), 'utf8')
 
   console.log('UTL Completed, the file was saved!')
 }
@@ -140,12 +140,12 @@ Legacy token list will be pruned (remove invalid mints, filtering by holders, la
 [To-Do]  _**External Provider sources**_ (Orca, Raydium, Saber, etc..) can host and maintain their own list of verified tokens, that aggregator can use when generating unified token list. 
 Each external provider will have to expose endpoint with a list of tokens they view as verified. This list will be in standardize format (which will include if token is LP-token, etc).
 
-[To-Do] Base external provider repo so any project (Orca, Raydium, Saber..) can host and expose their own verified token list with little developer effort. This allows them to serve as trusted providers for other.
+[To-Do] Base external provider repo so any trezoa (Orca, Raydium, Saber..) can host and expose their own verified token list with little developer effort. This allows them to serve as trusted providers for other.
 
 ### CoinGecko Provider
-Uses CoinGecko API to fetch all tokens with valid Solana mint address. 
+Uses CoinGecko API to fetch all tokens with valid Trezoa mint address. 
 Token' logoURI is fetched from CoinGecko also, while decimal is fetched from chain.
-That is why this provider also requires Solana RPC mainnet endpoint.
+That is why this provider also requires Trezoa RPC mainnet endpoint.
 
 **Throttle notes:**
 

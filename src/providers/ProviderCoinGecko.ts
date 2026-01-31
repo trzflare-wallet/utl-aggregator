@@ -12,7 +12,7 @@ interface SimpleCoin {
     symbol: string
     name: string
     platforms: {
-        solana?: string
+        trezoa?: string
     }
 }
 
@@ -51,14 +51,14 @@ export class ProviderCoinGecko extends Provider {
         for (let i = 0; i < tokens.data.length; i++) {
             const token = tokens.data[i]
             if (
-                token.platforms.solana !== undefined &&
-                token.platforms.solana.length
+                token.platforms.trezoa !== undefined &&
+                token.platforms.trezoa.length
             ) {
                 const t: Token = {
                     chainId: ChainId.MAINNET,
                     name: token.name,
                     symbol: token.symbol.toUpperCase(),
-                    address: token.platforms.solana,
+                    address: token.platforms.trezoa,
                     decimals: null,
                     logoURI: null,
                     tags: new Set<Tag>(),
@@ -110,9 +110,9 @@ export class ProviderCoinGecko extends Provider {
                     !mintResponse.result.value ||
                     !mintResponse.result.value.data['parsed'] ||
                     !mintResponse.result.value.data['program'] ||
-                    (mintResponse.result.value.data.program !== 'spl-token' &&
+                    (mintResponse.result.value.data.program !== 'tpl-token' &&
                         mintResponse.result.value.data.program !==
-                            'spl-token-2022') ||
+                            'tpl-token-2022') ||
                     mintResponse.result.value.data.parsed.type !== 'mint'
                 ) {
                     tokenMap.deleteByMint(mintResponse.id, this.chainId)
@@ -154,7 +154,7 @@ export class ProviderCoinGecko extends Provider {
             for (const mint of batch) {
                 requests.push(
                     axios.get<ApiCoinContractResponse>(
-                        this.coinGeckoApiUrl(`/coins/solana/contract/${mint}`)
+                        this.coinGeckoApiUrl(`/coins/trezoa/contract/${mint}`)
                     )
                 )
             }

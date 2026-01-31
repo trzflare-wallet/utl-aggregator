@@ -128,9 +128,9 @@ export class Generator {
         }
 
         return {
-            name: 'Solana Token List',
+            name: 'Trezoa Token List',
             logoURI: '',
-            keywords: ['solana', 'spl'],
+            keywords: ['trezoa', 'tpl'],
             tags,
             timestamp: new Date().toISOString(),
             tokens: tokensMap.tokens().map((token) => {

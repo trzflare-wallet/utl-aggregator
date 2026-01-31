@@ -48,7 +48,7 @@ export interface RpcResponseAccountInfo {
                     }
                     type: string // "mint"
                 }
-                program: string // "spl-token"
+                program: string // "tpl-token"
             }
         }
     }
